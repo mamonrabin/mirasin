@@ -1,11 +1,13 @@
 "use client";
 
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
 import WarpCarousel from "@/components/WarpCarousel";
 
 export default function Page() {
   return (
     <main className="min-h-screen bg-[#f0f0f0] flex flex-col items-center justify-center">
-
+   <Navbar/>
       <div className="">
         <WarpCarousel
           autoplay
@@ -15,7 +17,7 @@ export default function Page() {
           background="#f0f0f0"
         />
       </div>
-
+   <Footer/>
     </main>
   );
 }
