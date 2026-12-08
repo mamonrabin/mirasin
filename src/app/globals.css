@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f0f1f5;
+  --foreground: #111111;
+  --orange: #ff5238;
+  --blue: #373cff;
+  --green: #05b990;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+}
+
+.font-bodoni {
+  font-family: var(--font-bodoni), serif;
+}
+
+::selection {
+  background: var(--blue);
+  color: white;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  user-select: none;
+}
+
+
+
+/* Metallic face brush reveal */
+
+/* .metallic-reveal {
+  --mouse-x: -500px;
+  --mouse-y: -500px;
+
+  -webkit-mask-image: radial-gradient(
+    circle 105px at var(--mouse-x) var(--mouse-y),
+    transparent 0%,
+    transparent 35%,
+    black 100%
+  );
+
+  mask-image: radial-gradient(
+    circle 105px at var(--mouse-x) var(--mouse-y),
+    transparent 0%,
+    transparent 35%,
+    black 100%
+  );
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  will-change: mask-image;
+} */
+
+.metallic-reveal {
+  --mouse-x: -500px;
+  --mouse-y: -500px;
+
+  -webkit-mask-image: radial-gradient(
+    circle 125px at var(--mouse-x) var(--mouse-y),
+    transparent 0%,
+    transparent 32%,
+    rgba(0, 0, 0, 0.15) 50%,
+    black 78%
+  );
+
+  mask-image: radial-gradient(
+    circle 125px at var(--mouse-x) var(--mouse-y),
+    transparent 0%,
+    transparent 32%,
+    rgba(0, 0, 0, 0.15) 50%,
+    black 78%
+  );
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  will-change: -webkit-mask-image, mask-image;
+}
+
+.parallax-motion {
+  --parallax-x: 0px;
+  --parallax-y: 0px;
+
+  transform: translate3d(
+    var(--parallax-x),
+    var(--parallax-y),
+    0
+  );
+
+  will-change: transform;
 }
